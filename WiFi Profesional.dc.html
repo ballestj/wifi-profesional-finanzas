@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-26df7a3c-c929-4b23-a6cf-88acbf873813/styles.css">
+<script src="_ds/nocturne-26df7a3c-c929-4b23-a6cf-88acbf873813/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:var(--color-neutral-900);}
+input::placeholder,textarea::placeholder{color:var(--color-neutral-400);opacity:1}
+a{color:var(--color-accent-300)}
+a:hover{color:var(--color-accent)}
+.wp-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;display:flex;justify-content:center;background:var(--color-neutral-900);font-family:var(--font-body);">
+<div style="width:100%;max-width:440px;min-height:100vh;background:var(--color-bg);display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-lg);">
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-4) var(--space-3);border-bottom:1px solid var(--color-neutral-800);">
+  <div style="display:flex;flex-direction:column;">
+    <span style="font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--color-text);">{{ businessName }}</span>
+    <span style="font-size:11px;color:var(--color-neutral-400);">{{ headerSubtitle }}</span>
+  </div>
+  <sc-if value="{{ showBackButton }}">
+    <button type="button" class="btn btn-ghost btn-icon" aria-label="Volver" onClick="{{ goBack }}" style="flex:none;">
+      <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,1,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg>
+    </button>
+  </sc-if>
+</div>
+
+<div class="wp-scroll" style="flex:1;overflow-y:auto;padding:var(--space-4);padding-bottom:100px;">
+
+<sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+    <div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">{{ monthLabel }}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+        <div class="card elev-sm" style="padding:var(--space-4);">
+          <div class="card-kicker">Ingresos</div>
+          <div style="font-family:var(--font-heading);font-size:22px;font-weight:500;color:oklch(72% 0.13 150);margin-top:var(--space-1);">{{ monthIncome }}</div>
+        </div>
+        <div class="card elev-sm" style="padding:var(--space-4);">
+          <div class="card-kicker">Gastos</div>
+          <div style="font-family:var(--font-heading);font-size:22px;font-weight:500;color:oklch(70% 0.15 25);margin-top:var(--space-1);">{{ monthExpenses }}</div>
+        </div>
+      </div>
+      <div class="card elev-md" style="padding:var(--space-4);margin-top:var(--space-3);border-color:var(--color-accent-700);">
+        <div class="card-kicker">Ganancia neta</div>
+        <div style="font-family:var(--font-heading);font-size:30px;font-weight:500;color:{{ netPositiveColor }};margin-top:var(--space-1);">{{ netProfit }}</div>
+      </div>
+      <button type="button" class="btn btn-ghost" style="margin-top:var(--space-2);padding-left:0;font-size:12px;" onClick="{{ openAddExpense }}">+ Registrar gasto</button>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block" style="padding:var(--space-4);font-size:16px;" onClick="{{ goLogVisit }}">
+      Registrar visita / pago
+      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+    </button>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">Visitas recientes</div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+        <sc-for list="{{ recentVisits }}" as="v" hint-placeholder-count="4">
+          <button type="button" onClick="{{ v.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="font-size:14px;color:var(--color-text);">{{ v.clientName }}</span>
+              <span style="font-size:12px;color:var(--color-neutral-400);">{{ v.summary }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;">
+              <span style="font-size:14px;color:oklch(72% 0.13 150);">{{ v.amountStr }}</span>
+              <span style="font-size:11px;color:var(--color-neutral-500);">{{ v.dateStr }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div class="field" style="margin:0;">
+      <input class="input" placeholder="Buscar cliente por nombre..." value="{{ clientsSearch }}" onInput="{{ onClientsSearchChange }}" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+      <sc-for list="{{ clientsList }}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{ c.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <span style="font-size:15px;color:var(--color-text);">{{ c.name }}</span>
+            <span style="font-size:12px;color:var(--color-neutral-400);">{{ c.addressShort }}</span>
+          </div>
+          <span class="tag tag-neutral" style="flex:none;">{{ c.equipCountStr }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isClientProfile }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+    <div>
+      <div style="font-family:var(--font-heading);font-size:20px;font-weight:500;color:var(--color-text);">{{ selectedClient.name }}</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:var(--space-2);font-size:13px;color:var(--color-neutral-300);">
+        <span>{{ selectedClient.address }}</span>
+        <span>{{ selectedClient.phone }}</span>
+        <sc-if value="{{ selectedClient.hasEmail }}"><span>{{ selectedClient.email }}</span></sc-if>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">Equipo instalado</div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+        <sc-for list="{{ equipmentList }}" as="eq" hint-placeholder-count="2">
+          <button type="button" onClick="{{ eq.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);">
+            <span style="flex:none;width:38px;height:38px;border-radius:50%;background:var(--color-neutral-700);display:flex;align-items:center;justify-content:center;color:var(--color-accent-300);">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H180.28L166.65,41.32A16,16,0,0,0,151.63,32H104.37a16,16,0,0,0-15,9.32L75.72,80H48A24,24,0,0,0,24,104v96a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V104A24,24,0,0,0,208,80ZM104.37,48h47.26l10.66,32H93.71ZM188,164a12,12,0,1,1,12-12A12,12,0,0,1,188,164Zm-32,0a12,12,0,1,1,12-12A12,12,0,0,1,156,164Z"/></svg>
+            </span>
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
+              <span style="font-size:14px;color:var(--color-text);">{{ eq.label }}</span>
+              <span style="font-size:12px;color:var(--color-neutral-300);">{{ eq.currentModel }}</span>
+              <span style="font-size:11px;color:var(--color-neutral-500);">Instalado {{ eq.installedDateStr }}</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" style="flex:none;color:var(--color-neutral-500);"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">Historial de visitas</div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+        <sc-for list="{{ visitHistoryList }}" as="v" hint-placeholder-count="3">
+          <button type="button" onClick="{{ v.onClick }}" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="font-size:13px;color:var(--color-neutral-500);">{{ v.dateStr }}</span>
+              <span style="font-size:14px;color:var(--color-text);">{{ v.summary }}</span>
+            </div>
+            <span style="font-size:14px;color:oklch(72% 0.13 150);flex:none;">{{ v.amountStr }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isEquipDetail }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div>
+      <div style="font-family:var(--font-heading);font-size:19px;font-weight:500;color:var(--color-text);">{{ equipDetail.label }}</div>
+      <div style="font-size:13px;color:var(--color-neutral-400);">{{ equipDetail.clientName }}</div>
+    </div>
+    <div class="card elev-sm" style="padding:var(--space-4);border-color:var(--color-accent-700);">
+      <div class="card-kicker">Modelo actual</div>
+      <div style="font-size:16px;color:var(--color-text);margin-top:4px;">{{ equipDetail.currentModel }}</div>
+      <div style="font-size:12px;color:var(--color-neutral-400);margin-top:4px;">Instalado {{ equipDetail.installedDateStr }}</div>
+    </div>
+    <sc-if value="{{ equipDetail.hasHistory }}">
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">Modelos anteriores</div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+          <sc-for list="{{ equipDetail.historyList }}" as="h" hint-placeholder-count="1">
+            <div style="padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);">
+              <div style="font-size:14px;color:var(--color-neutral-300);">{{ h.model }}</div>
+              <div style="font-size:12px;color:var(--color-neutral-500);margin-top:2px;">{{ h.rangeStr }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isVisitDetail }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div>
+      <div style="font-size:13px;color:var(--color-neutral-400);">{{ visitDetail.clientName }}</div>
+      <div style="font-family:var(--font-heading);font-size:19px;font-weight:500;color:var(--color-text);margin-top:2px;">{{ visitDetail.dateStr }}</div>
+    </div>
+    <div class="card elev-sm" style="padding:var(--space-4);">
+      <div class="card-kicker">{{ visitDetail.type }}</div>
+      <p class="card-body">{{ visitDetail.summary }}</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:var(--space-3) 0;border-top:1px solid var(--color-neutral-800);">
+      <span style="font-size:13px;color:var(--color-neutral-400);">Monto pagado</span>
+      <span style="font-size:16px;color:oklch(72% 0.13 150);">{{ visitDetail.amountStr }}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;">
+      <span style="font-size:13px;color:var(--color-neutral-400);">Método de pago</span>
+      <span style="font-size:14px;color:var(--color-text);">{{ visitDetail.method }}</span>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isLogStep1 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div style="font-size:12px;color:var(--color-neutral-400);">Paso 1 de 3 · Cliente</div>
+    <div class="field" style="margin:0;">
+      <input class="input" placeholder="Buscar cliente por nombre..." value="{{ logSearch }}" onInput="{{ onLogSearchChange }}" />
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+      <sc-for list="{{ logFilteredClients }}" as="c" hint-placeholder-count="3">
+        <button type="button" onClick="{{ c.onSelect }}" style="all:unset;cursor:pointer;padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-neutral-800);font-size:15px;color:var(--color-text);">{{ c.name }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ logNoResults }}">
+      <div style="font-size:13px;color:var(--color-neutral-400);">Sin resultados para "{{ logSearch }}".</div>
+    </sc-if>
+    <button type="button" class="btn btn-ghost btn-block" onClick="{{ toggleNewClientForm }}">+ Agregar cliente nuevo</button>
+    <sc-if value="{{ showNewClientForm }}">
+      <div class="card elev-sm" style="padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);">
+        <div class="field" style="margin:0;"><label>Nombre</label><input class="input" value="{{ newClientDraft.name }}" onInput="{{ onNewClientNameChange }}" /></div>
+        <div class="field" style="margin:0;"><label>Dirección</label><input class="input" value="{{ newClientDraft.address }}" onInput="{{ onNewClientAddressChange }}" /></div>
+        <div class="field" style="margin:0;"><label>Teléfono</label><input class="input" value="{{ newClientDraft.phone }}" onInput="{{ onNewClientPhoneChange }}" /></div>
+        <div class="field" style="margin:0;"><label>Correo (opcional)</label><input class="input" value="{{ newClientDraft.email }}" onInput="{{ onNewClientEmailChange }}" /></div>
+        <button type="button" class="btn btn-primary btn-block" disabled="{{ newClientDisabled }}" onClick="{{ createNewClient }}">Crear y continuar</button>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isLogStep2 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div style="font-size:12px;color:var(--color-neutral-400);">Paso 2 de 3 · {{ logClientName }}</div>
+    <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);">Equipo actual — toca un item</div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+      <sc-for list="{{ logEquipList }}" as="eq" hint-placeholder-count="2">
+        <div style="border-radius:var(--radius-md);background:var(--color-neutral-800);overflow:hidden;">
+          <button type="button" onClick="{{ eq.onToggle }}" style="all:unset;cursor:pointer;display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3);">
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="font-size:14px;color:var(--color-text);">{{ eq.label }} — {{ eq.currentModel }}</span>
+              <sc-if value="{{ eq.hasBadge }}"><span class="tag tag-accent" style="width:fit-content;margin-top:4px;">{{ eq.badgeText }}</span></sc-if>
+            </div>
+          </button>
+          <sc-if value="{{ eq.expanded }}">
+            <div style="padding:0 var(--space-3) var(--space-3);display:flex;flex-direction:column;gap:var(--space-2);">
+              <sc-if value="{{ eq.isUpdating }}" hint-placeholder-val="{{ false }}">
+                <div class="field" style="margin:0;"><label>Nuevo modelo</label><input class="input" placeholder="Ej. Ruijie RG-EW300 Pro" value="{{ eq.updateModelValue }}" onInput="{{ eq.onUpdateModelChange }}" /></div>
+                <div style="display:flex;gap:var(--space-2);">
+                  <button type="button" class="btn btn-secondary" style="flex:1;" onClick="{{ eq.onCancelUpdate }}">Cancelar</button>
+                  <button type="button" class="btn btn-primary" style="flex:1;" disabled="{{ eq.saveUpdateDisabled }}" onClick="{{ eq.onSaveUpdate }}">Guardar</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ eq.showActionButtons }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;gap:var(--space-2);">
+                  <button type="button" class="btn btn-secondary" style="flex:1;" onClick="{{ eq.onMaintenance }}">Mantenimiento</button>
+                  <button type="button" class="btn btn-secondary" style="flex:1;" onClick="{{ eq.onStartUpdate }}">Actualizar</button>
+                </div>
+                <sc-if value="{{ eq.hasBadge }}"><button type="button" class="btn btn-ghost" onClick="{{ eq.onRemoveStaged }}">Quitar de esta visita</button></sc-if>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size:12px;color:var(--color-neutral-400);">{{ stagedCountLabel }}</div>
+    <div style="display:flex;gap:var(--space-2);">
+      <button type="button" class="btn btn-secondary" style="flex:1;" onClick="{{ backToStep1 }}">Atrás</button>
+      <button type="button" class="btn btn-primary" style="flex:2;" onClick="{{ goStep3 }}">Continuar</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isLogStep3 }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+    <div style="font-size:12px;color:var(--color-neutral-400);">Paso 3 de 3 · {{ logClientName }}</div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:var(--space-2);">Resumen de la visita</div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1);">
+        <sc-for list="{{ stagedSummaryList }}" as="s" hint-placeholder-count="1">
+          <div style="font-size:14px;color:var(--color-text);">• {{ s.text }}</div>
+        </sc-for>
+        <sc-if value="{{ noStagedItems }}"><div style="font-size:13px;color:var(--color-neutral-400);">Solo visita, sin cambios de equipo.</div></sc-if>
+      </div>
+    </div>
+    <div class="field" style="margin:0;">
+      <label>Monto total pagado</label>
+      <input class="input" inputmode="numeric" placeholder="$0" value="{{ logAmount }}" onInput="{{ onAmountChange }}" />
+    </div>
+    <div class="field" style="margin:0;">
+      <label>Método de pago</label>
+      <div style="display:flex;gap:var(--space-2);flex-wrap:wrap;">
+        <sc-for list="{{ methodOptions }}" as="m" hint-placeholder-count="4">
+          <button type="button" class="{{ m.className }}" onClick="{{ m.onClick }}">{{ m.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;gap:var(--space-2);">
+      <button type="button" class="btn btn-secondary" style="flex:1;" onClick="{{ backToStep2 }}">Atrás</button>
+      <button type="button" class="btn btn-primary" style="flex:2;" disabled="{{ confirmDisabled }}" onClick="{{ confirmVisit }}">Confirmar visita</button>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ showTabBar }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;align-items:center;justify-content:space-around;padding:var(--space-3) var(--space-4);border-top:1px solid var(--color-neutral-800);background:var(--color-bg);position:sticky;bottom:0;">
+    <button type="button" onClick="{{ goDashboard }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ dashboardTabColor }};min-width:64px;">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M218.83,103.77l-80-75.48a1,1,0,0,1-.11-.11,16,16,0,0,0-21.44,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77Z"/></svg>
+      <span style="font-size:11px;">Inicio</span>
+    </button>
+    <button type="button" onClick="{{ goLogVisit }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;">
+      <span style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--color-accent);display:flex;align-items:center;justify-content:center;color:var(--color-accent-300);">
+        <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+      </span>
+    </button>
+    <button type="button" onClick="{{ goClients }}" style="all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ clientsTabColor }};min-width:64px;">
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>
+      <span style="font-size:11px;">Clientes</span>
+    </button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ showAddExpense }}" hint-placeholder-val="{{ false }}">
+  <div class="dialog-backdrop" style="position:absolute;">
+    <div class="dialog">
+      <div class="dialog-title">Registrar gasto</div>
+      <div class="dialog-body" style="display:flex;flex-direction:column;gap:var(--space-3);">
+        <div class="field" style="margin:0;"><label>Concepto</label><input class="input" value="{{ expenseDraft.label }}" onInput="{{ onExpenseLabelChange }}" /></div>
+        <div class="field" style="margin:0;"><label>Monto</label><input class="input" inputmode="numeric" value="{{ expenseDraft.amount }}" onInput="{{ onExpenseAmountChange }}" /></div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" onClick="{{ closeAddExpense }}">Cancelar</button>
+        <button type="button" class="btn btn-primary" disabled="{{ expenseSaveDisabled }}" onClick="{{ saveExpense }}">Guardar</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:900},&quot;businessName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;WiFi Profesional&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MONTHS_LONG_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const NOW = new Date('2026-07-16T12:00:00');
+
+function fmtMoney(n) {
+  return '$' + Math.round(n || 0).toLocaleString('en-US');
+}
+function fmtDateShort(iso) {
+  const d = new Date(iso + 'T12:00:00');
+  return d.getDate() + ' ' + MONTHS_ES[d.getMonth()] + ' ' + d.getFullYear();
+}
+function monthKey(iso) {
+  return iso.slice(0, 7);
+}
+function uid(prefix) {
+  return prefix + Math.random().toString(36).slice(2, 9);
+}
+
+class Component extends DCLogic {
+  state = {
+    screen: 'dashboard',
+    prevScreen: 'dashboard',
+    selectedClientId: null,
+    selectedEquipmentId: null,
+    selectedVisitId: null,
+    clientsSearch: '',
+    showAddExpense: false,
+    expenseDraft: { label: '', amount: '' },
+    expenses: [
+      { id: 'x1', date: '2026-07-05', label: 'Combustible', amount: 25000 },
+      { id: 'x2', date: '2026-07-10', label: 'Cable UTP y conectores', amount: 18000 }
+    ],
+    clients: [
+      {
+        id: 'c1', name: 'María Fernanda Solano', address: 'Barrio Escalante, San José', phone: '8888-1234', email: 'maria.solano@gmail.com',
+        equipment: [
+          { id: 'e1', label: 'Router principal', currentModel: 'Ruijie RG-EW300', installedDate: '2024-01-15', history: [] },
+          { id: 'e2', label: 'Cámara entrada', currentModel: 'Hikvision DS-2CD1043', installedDate: '2024-01-15', history: [] }
+        ],
+        visits: [
+          { id: 'v1', date: '2024-01-15', type: 'Instalación nueva', summary: 'Instalación de router y cámara de entrada', amount: 180000, method: 'SINPE Móvil' },
+          { id: 'v2', date: '2025-06-02', type: 'Mantenimiento', summary: 'Revisión de señal wifi en segundo piso', amount: 15000, method: 'Efectivo' },
+          { id: 'v7', date: '2026-07-10', type: 'Mantenimiento', summary: 'Reinicio de equipos y cambio de canal wifi', amount: 85000, method: 'Efectivo' }
+        ]
+      },
+      {
+        id: 'c2', name: 'Soda El Pochote', address: 'Centro, Alajuela', phone: '8777-5566', email: '',
+        equipment: [
+          { id: 'e3', label: 'Access point comedor', currentModel: 'TP-Link EAP225', installedDate: '2023-11-02', history: [{ model: 'TP-Link EAP110', from: '2022-05-10', to: '2023-11-02' }] },
+          { id: 'e4', label: 'Cámara caja', currentModel: 'Dahua IPC-HFW1230', installedDate: '2023-11-02', history: [] }
+        ],
+        visits: [
+          { id: 'v3', date: '2022-05-10', type: 'Instalación nueva', summary: 'Instalación de access point y cámara de caja', amount: 220000, method: 'Transferencia' },
+          { id: 'v4', date: '2023-11-02', type: 'Actualización', summary: 'Cambio de access point por modelo más potente', amount: 95000, method: 'SINPE Móvil' },
+          { id: 'v5', date: '2026-06-20', type: 'Reparación', summary: 'Cámara sin señal, se resolvió cableado dañado', amount: 20000, method: 'Efectivo' },
+          { id: 'v8', date: '2026-07-14', type: 'Mantenimiento', summary: 'Limpieza de equipos y prueba de velocidad', amount: 60000, method: 'SINPE Móvil' }
+        ]
+      },
+      {
+        id: 'c3', name: 'Carlos Jiménez', address: 'Santa Ana', phone: '8666-9911', email: 'cjimenez@gmail.com',
+        equipment: [
+          { id: 'e5', label: 'Router', currentModel: 'Ubiquiti Dream Router', installedDate: '2025-03-08', history: [] }
+        ],
+        visits: [
+          { id: 'v6', date: '2025-03-08', type: 'Instalación nueva', summary: 'Instalación de red completa en oficina', amount: 150000, method: 'Tarjeta' },
+          { id: 'v9', date: '2026-07-16', type: 'Mantenimiento', summary: 'Revisión preventiva de router', amount: 45000, method: 'Tarjeta' }
+        ]
+      }
+    ],
+    logSearch: '',
+    showNewClientForm: false,
+    newClientDraft: { name: '', address: '', phone: '', email: '' },
+    logClientId: null,
+    logExpandedEquipId: null,
+    logUpdatingEquipId: null,
+    logUpdateModelText: '',
+    logStaged: [],
+    logAmount: '',
+    logMethod: 'Efectivo'
+  };
+
+  findClient(id) { return this.state.clients.find(c => c.id === id); }
+
+  goDashboard = () => this.setState({ screen: 'dashboard' });
+  goClients = () => this.setState({ screen: 'clients' });
+  onClientsSearchChange = (e) => this.setState({ clientsSearch: e.target.value });
+
+  openClient = (id) => this.setState({ screen: 'clientProfile', selectedClientId: id, prevScreen: 'clientProfile' });
+  backFromProfile = () => this.setState({ screen: 'clients' });
+
+  openEquip = (clientId, equipId) => this.setState({ screen: 'equipDetail', selectedClientId: clientId, selectedEquipmentId: equipId, prevScreen: 'clientProfile' });
+  openVisit = (clientId, visitId, from) => this.setState({ screen: 'visitDetail', selectedClientId: clientId, selectedVisitId: visitId, prevScreen: from });
+  goBack = () => {
+    const s = this.state;
+    if (s.screen === 'equipDetail' || s.screen === 'visitDetail') { this.setState({ screen: s.prevScreen === 'dashboard' ? 'dashboard' : 'clientProfile' }); return; }
+    if (s.screen === 'clientProfile') { this.setState({ screen: s.prevScreen === 'dashboard' ? 'dashboard' : 'clients' }); return; }
+    if (s.screen === 'logStep2') { this.setState({ screen: 'logStep1' }); return; }
+    if (s.screen === 'logStep3') { this.setState({ screen: 'logStep2' }); return; }
+    this.setState({ screen: 'dashboard' });
+  };
+
+  openAddExpense = () => this.setState({ showAddExpense: true, expenseDraft: { label: '', amount: '' } });
+  closeAddExpense = () => this.setState({ showAddExpense: false });
+  onExpenseLabelChange = (e) => this.setState({ expenseDraft: { ...this.state.expenseDraft, label: e.target.value } });
+  onExpenseAmountChange = (e) => this.setState({ expenseDraft: { ...this.state.expenseDraft, amount: e.target.value.replace(/[^0-9]/g, '') } });
+  saveExpense = () => {
+    const d = this.state.expenseDraft;
+    if (!d.label.trim() || !d.amount) return;
+    this.setState({
+      expenses: [...this.state.expenses, { id: uid('x'), date: '2026-07-16', label: d.label.trim(), amount: parseInt(d.amount, 10) }],
+      showAddExpense: false
+    });
+  };
+
+  goLogVisit = () => this.setState({
+    screen: 'logStep1', logSearch: '', showNewClientForm: false,
+    newClientDraft: { name: '', address: '', phone: '', email: '' },
+    logClientId: null, logExpandedEquipId: null, logUpdatingEquipId: null, logUpdateModelText: '',
+    logStaged: [], logAmount: '', logMethod: 'Efectivo'
+  });
+  onLogSearchChange = (e) => this.setState({ logSearch: e.target.value });
+  toggleNewClientForm = () => this.setState({ showNewClientForm: !this.state.showNewClientForm });
+  onNewClientNameChange = (e) => this.setState({ newClientDraft: { ...this.state.newClientDraft, name: e.target.value } });
+  onNewClientAddressChange = (e) => this.setState({ newClientDraft: { ...this.state.newClientDraft, address: e.target.value } });
+  onNewClientPhoneChange = (e) => this.setState({ newClientDraft: { ...this.state.newClientDraft, phone: e.target.value } });
+  onNewClientEmailChange = (e) => this.setState({ newClientDraft: { ...this.state.newClientDraft, email: e.target.value } });
+  createNewClient = () => {
+    const d = this.state.newClientDraft;
+    if (!d.name.trim()) return;
+    const newClient = { id: uid('c'), name: d.name.trim(), address: d.address.trim(), phone: d.phone.trim(), email: d.email.trim(), equipment: [], visits: [] };
+    this.setState({ clients: [...this.state.clients, newClient], logClientId: newClient.id, screen: 'logStep2', showNewClientForm: false });
+  };
+  selectLogClient = (id) => this.setState({ logClientId: id, screen: 'logStep2' });
+
+  toggleEquipExpand = (equipId) => {
+    const cur = this.state.logExpandedEquipId;
+    this.setState({ logExpandedEquipId: cur === equipId ? null : equipId, logUpdatingEquipId: null, logUpdateModelText: '' });
+  };
+  stageMaintenance = (equipId) => {
+    const staged = this.state.logStaged.filter(s => s.equipId !== equipId);
+    staged.push({ equipId, action: 'maintenance' });
+    this.setState({ logStaged: staged, logExpandedEquipId: null });
+  };
+  startUpdate = (equipId) => this.setState({ logUpdatingEquipId: equipId, logUpdateModelText: '' });
+  cancelUpdate = () => this.setState({ logUpdatingEquipId: null, logUpdateModelText: '' });
+  onUpdateModelChange = (e) => this.setState({ logUpdateModelText: e.target.value });
+  saveUpdate = (equipId) => {
+    const text = this.state.logUpdateModelText.trim();
+    if (!text) return;
+    const staged = this.state.logStaged.filter(s => s.equipId !== equipId);
+    staged.push({ equipId, action: 'update', newModel: text });
+    this.setState({ logStaged: staged, logExpandedEquipId: null, logUpdatingEquipId: null, logUpdateModelText: '' });
+  };
+  removeStaged = (equipId) => this.setState({ logStaged: this.state.logStaged.filter(s => s.equipId !== equipId), logExpandedEquipId: null });
+
+  backToStep1 = () => this.setState({ screen: 'logStep1' });
+  goStep3 = () => this.setState({ screen: 'logStep3' });
+  backToStep2 = () => this.setState({ screen: 'logStep2' });
+  onAmountChange = (e) => this.setState({ logAmount: e.target.value.replace(/[^0-9]/g, '') });
+  setMethod = (m) => this.setState({ logMethod: m });
+
+  confirmVisit = () => {
+    const s = this.state;
+    if (!s.logAmount) return;
+    const client = this.findClient(s.logClientId);
+    if (!client) return;
+    const amount = parseInt(s.logAmount, 10);
+    const actionTexts = [];
+    const equipment = client.equipment.map(eq => {
+      const staged = s.logStaged.find(x => x.equipId === eq.id);
+      if (!staged) return eq;
+      if (staged.action === 'maintenance') {
+        actionTexts.push('Mantenimiento — ' + eq.label);
+        return eq;
+      }
+      actionTexts.push('Actualización — ' + eq.label + ' a ' + staged.newModel);
+      return {
+        ...eq,
+        currentModel: staged.newModel,
+        installedDate: '2026-07-16',
+        history: [...eq.history, { model: eq.currentModel, from: eq.installedDate, to: '2026-07-16' }]
+      };
+    });
+    const summary = actionTexts.length ? actionTexts.join('; ') : 'Visita sin cambios de equipo';
+    const visitType = s.logStaged.some(x => x.action === 'update') ? 'Actualización' : (s.logStaged.length ? 'Mantenimiento' : 'Visita');
+    const newVisit = { id: uid('v'), date: '2026-07-16', type: visitType, summary, amount, method: s.logMethod };
+    const clients = s.clients.map(c => c.id === client.id ? { ...c, equipment, visits: [...c.visits, newVisit] } : c);
+    this.setState({ clients, screen: 'clientProfile', selectedClientId: client.id, prevScreen: 'dashboard' });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const screen = s.screen;
+    const monthKeyNow = '2026-07';
+
+    let monthIncome = 0;
+    let recentVisitsRaw = [];
+    s.clients.forEach(c => c.visits.forEach(v => {
+      if (monthKey(v.date) === monthKeyNow) monthIncome += v.amount;
+      recentVisitsRaw.push({ clientId: c.id, clientName: c.name, ...v });
+    }));
+    recentVisitsRaw.sort((a, b) => b.date.localeCompare(a.date));
+    const monthExpensesTotal = s.expenses.filter(x => monthKey(x.date) === monthKeyNow).reduce((a, x) => a + x.amount, 0);
+    const netProfit = monthIncome - monthExpensesTotal;
+
+    const recentVisits = recentVisitsRaw.slice(0, 5).map(v => ({
+      id: v.id, clientName: v.clientName, summary: v.summary,
+      amountStr: fmtMoney(v.amount), dateStr: fmtDateShort(v.date),
+      onClick: () => this.openVisit(v.clientId, v.id, 'dashboard')
+    }));
+
+    const clientsSearchLower = s.clientsSearch.trim().toLowerCase();
+    const clientsList = s.clients
+      .filter(c => !clientsSearchLower || c.name.toLowerCase().includes(clientsSearchLower))
+      .map(c => ({ id: c.id, name: c.name, addressShort: c.address, equipCountStr: c.equipment.length + ' equipo' + (c.equipment.length === 1 ? '' : 's'), onClick: () => this.openClient(c.id) }));
+
+    const selectedClient = this.findClient(s.selectedClientId) || { name: '', address: '', phone: '', email: '' };
+    const equipmentList = (selectedClient.equipment || []).map(eq => ({
+      id: eq.id, label: eq.label, currentModel: eq.currentModel, installedDateStr: fmtDateShort(eq.installedDate),
+      onClick: () => this.openEquip(selectedClient.id, eq.id)
+    }));
+    const visitHistoryList = (selectedClient.visits || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map(v => ({
+      id: v.id, dateStr: fmtDateShort(v.date), summary: v.summary, amountStr: fmtMoney(v.amount),
+      onClick: () => this.openVisit(selectedClient.id, v.id, 'clientProfile')
+    }));
+
+    let equipDetail = { label: '', currentModel: '', installedDateStr: '', hasHistory: false, historyList: [], clientName: '' };
+    if (screen === 'equipDetail') {
+      const c = this.findClient(s.selectedClientId);
+      const eq = c && c.equipment.find(e => e.id === s.selectedEquipmentId);
+      if (eq) {
+        equipDetail = {
+          label: eq.label, currentModel: eq.currentModel, installedDateStr: fmtDateShort(eq.installedDate), clientName: c.name,
+          hasHistory: eq.history.length > 0,
+          historyList: eq.history.slice().reverse().map(h => ({ model: h.model, rangeStr: fmtDateShort(h.from) + ' — ' + fmtDateShort(h.to) }))
+        };
+      }
+    }
+
+    let visitDetail = { clientName: '', dateStr: '', type: '', summary: '', amountStr: '', method: '' };
+    if (screen === 'visitDetail') {
+      const c = this.findClient(s.selectedClientId);
+      const v = c && c.visits.find(x => x.id === s.selectedVisitId);
+      if (v) visitDetail = { clientName: c.name, dateStr: fmtDateShort(v.date), type: v.type, summary: v.summary, amountStr: fmtMoney(v.amount), method: v.method };
+    }
+
+    const logSearchLower = s.logSearch.trim().toLowerCase();
+    const logFilteredClients = s.logSearch.trim()
+      ? s.clients.filter(c => c.name.toLowerCase().includes(logSearchLower)).map(c => ({ id: c.id, name: c.name, onSelect: () => this.selectLogClient(c.id) }))
+      : [];
+
+    const logClient = this.findClient(s.logClientId);
+    const logClientName = logClient ? logClient.name : '';
+    const logEquipList = (logClient ? logClient.equipment : []).map(eq => {
+      const staged = s.logStaged.find(x => x.equipId === eq.id);
+      const expanded = s.logExpandedEquipId === eq.id;
+      const isUpdating = s.logUpdatingEquipId === eq.id;
+      return {
+        id: eq.id, label: eq.label, currentModel: eq.currentModel,
+        expanded, isUpdating,
+        showActionButtons: expanded && !isUpdating,
+        hasBadge: !!staged,
+        badgeText: staged ? (staged.action === 'maintenance' ? 'Mantenimiento registrado' : 'Actualizando a ' + staged.newModel) : '',
+        updateModelValue: s.logUpdateModelText,
+        saveUpdateDisabled: !s.logUpdateModelText.trim(),
+        onToggle: () => this.toggleEquipExpand(eq.id),
+        onMaintenance: () => this.stageMaintenance(eq.id),
+        onStartUpdate: () => this.startUpdate(eq.id),
+        onCancelUpdate: () => this.cancelUpdate(),
+        onUpdateModelChange: (e) => this.onUpdateModelChange(e),
+        onSaveUpdate: () => this.saveUpdate(eq.id),
+        onRemoveStaged: () => this.removeStaged(eq.id)
+      };
+    });
+    const stagedCountLabel = s.logStaged.length ? s.logStaged.length + ' acción(es) lista(s) para esta visita' : 'Puedes continuar sin cambios de equipo';
+
+    const stagedSummaryList = s.logStaged.map(staged => {
+      const eq = logClient ? logClient.equipment.find(e => e.id === staged.equipId) : null;
+      const label = eq ? eq.label : '';
+      return { text: staged.action === 'maintenance' ? ('Mantenimiento — ' + label) : ('Actualización — ' + label + ' a ' + staged.newModel) };
+    });
+
+    const methods = ['Efectivo', 'SINPE Móvil', 'Transferencia', 'Tarjeta'];
+    const methodOptions = methods.map(m => ({
+      label: m, className: 'btn ' + (s.logMethod === m ? 'btn-primary' : 'btn-secondary'), onClick: () => this.setMethod(m)
+    }));
+
+    return {
+      businessName: this.props.businessName || 'WiFi Profesional',
+      headerSubtitle: screen === 'dashboard' ? 'Panel principal'
+        : screen === 'clients' ? 'Clientes'
+        : screen === 'clientProfile' ? 'Perfil de cliente'
+        : screen === 'logStep1' ? 'Nueva visita'
+        : screen === 'logStep2' ? 'Nueva visita'
+        : screen === 'logStep3' ? 'Nueva visita'
+        : screen === 'equipDetail' ? 'Detalle de equipo'
+        : 'Detalle de visita',
+      showBackButton: screen !== 'dashboard' && screen !== 'clients',
+      goBack: this.goBack,
+      showTabBar: !(screen === 'logStep1' || screen === 'logStep2' || screen === 'logStep3'),
+      dashboardTabColor: screen === 'dashboard' ? 'var(--color-accent-300)' : 'var(--color-neutral-500)',
+      clientsTabColor: (screen === 'clients' || screen === 'clientProfile') ? 'var(--color-accent-300)' : 'var(--color-neutral-500)',
+      goDashboard: this.goDashboard, goClients: this.goClients, goLogVisit: this.goLogVisit,
+
+      isDashboard: screen === 'dashboard',
+      monthLabel: MONTHS_LONG_ES[NOW.getMonth()].charAt(0).toUpperCase() + MONTHS_LONG_ES[NOW.getMonth()].slice(1) + ' ' + NOW.getFullYear(),
+      monthIncome: fmtMoney(monthIncome), monthExpenses: fmtMoney(monthExpensesTotal), netProfit: fmtMoney(netProfit),
+      netPositiveColor: netProfit >= 0 ? 'oklch(72% 0.13 150)' : 'oklch(70% 0.15 25)',
+      recentVisits, openAddExpense: this.openAddExpense,
+
+      isClients: screen === 'clients', clientsSearch: s.clientsSearch, onClientsSearchChange: this.onClientsSearchChange, clientsList,
+
+      isClientProfile: screen === 'clientProfile', selectedClient: { ...selectedClient, hasEmail: !!selectedClient.email }, equipmentList, visitHistoryList,
+
+      isEquipDetail: screen === 'equipDetail', equipDetail,
+      isVisitDetail: screen === 'visitDetail', visitDetail,
+
+      isLogStep1: screen === 'logStep1', logSearch: s.logSearch, onLogSearchChange: this.onLogSearchChange,
+      logFilteredClients, logNoResults: !!s.logSearch.trim() && logFilteredClients.length === 0,
+      toggleNewClientForm: this.toggleNewClientForm, showNewClientForm: s.showNewClientForm, newClientDraft: s.newClientDraft,
+      onNewClientNameChange: this.onNewClientNameChange, onNewClientAddressChange: this.onNewClientAddressChange,
+      onNewClientPhoneChange: this.onNewClientPhoneChange, onNewClientEmailChange: this.onNewClientEmailChange,
+      newClientDisabled: !s.newClientDraft.name.trim(), createNewClient: this.createNewClient,
+
+      isLogStep2: screen === 'logStep2', logClientName, logEquipList, stagedCountLabel, backToStep1: this.backToStep1, goStep3: this.goStep3,
+
+      isLogStep3: screen === 'logStep3', stagedSummaryList, noStagedItems: stagedSummaryList.length === 0,
+      logAmount: s.logAmount, onAmountChange: this.onAmountChange, methodOptions,
+      backToStep2: this.backToStep2, confirmDisabled: !s.logAmount, confirmVisit: this.confirmVisit,
+
+      showAddExpense: s.showAddExpense, expenseDraft: s.expenseDraft, onExpenseLabelChange: this.onExpenseLabelChange,
+      onExpenseAmountChange: this.onExpenseAmountChange, expenseSaveDisabled: !s.expenseDraft.label.trim() || !s.expenseDraft.amount,
+      closeAddExpense: this.closeAddExpense, saveExpense: this.saveExpense
+    };
+  }
+}
+
+</script>
+</body>
+</html>

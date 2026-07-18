@@ -1,0 +1,328 @@
+{
+  "clients": [
+    {
+      "name": "Cesare Zingone",
+      "address": "San Pedro, Los Yoses, Boulevard",
+      "phone": null,
+      "email": null,
+      "visits": [
+        {
+          "date": "2024-07-01",
+          "date_label_raw": "Julio 2024",
+          "total_amount": 6181.1,
+          "notes": "Migrated from Cesare_Zingone.xlsx",
+          "visit_items": [
+            {
+              "action_type": "install",
+              "equipment_type": "wifi",
+              "new_value": "AP Interior Ruijie Wi-Fi 6",
+              "notes": "qty 9, unit price 300"
+            },
+            {
+              "action_type": "install",
+              "equipment_type": "wifi",
+              "new_value": "AP Exterior Ruijie Wi-Fi 6",
+              "notes": "qty 4, unit price 380"
+            },
+            {
+              "action_type": "install",
+              "equipment_type": "router",
+              "new_value": "Router Ruijie",
+              "notes": "qty 2, unit price 350"
+            },
+            {
+              "action_type": "install",
+              "equipment_type": "switch",
+              "new_value": "Switch 8 POE Ruijie",
+              "notes": "qty 1, unit price 200"
+            },
+            {
+              "action_type": "install",
+              "equipment_type": "switch",
+              "new_value": "Switch 16 POE Ruijie",
+              "notes": "qty 1, unit price 350"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Equipo incluyendo fuente poder para 1 Ruijie Exterior",
+              "qty": 1,
+              "unit_cost": 2268,
+              "total_cost": 2268
+            },
+            {
+              "item": "Trino y Paul",
+              "qty": 1,
+              "unit_cost": 179.37219730941703,
+              "total_cost": 179.37219730941703
+            },
+            {
+              "item": "Comida",
+              "qty": 1,
+              "unit_cost": 37.780269058295964,
+              "total_cost": 37.780269058295964
+            },
+            {
+              "item": "Uber moto",
+              "qty": 1,
+              "unit_cost": 1.9,
+              "total_cost": 1.9
+            },
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 40,
+              "total_cost": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Marvin Montenegro",
+      "address": "Parque Valle del Sol Casa 217A",
+      "phone": null,
+      "email": null,
+      "visits": [
+        {
+          "date": "2018-05-01",
+          "date_label_raw": "Mayo 2018",
+          "total_amount": 350,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "install",
+              "equipment_type": "wifi",
+              "new_value": "Apple Airport Extreme ",
+              "notes": "qty 1, unit price None"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Apple Airport Extreme ",
+              "qty": 1,
+              "unit_cost": 44,
+              "total_cost": 44
+            },
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2019-07-01",
+          "date_label_raw": "Julio 2019",
+          "total_amount": 113,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Actualización software 2 Airports",
+              "notes": "qty 1, unit price None"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2019-07-01",
+          "date_label_raw": "Julio 2019",
+          "total_amount": 50,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Visita config y update Smart TV (mitad de precio visita)",
+              "notes": "qty 1, unit price None"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2020-10-01",
+          "date_label_raw": "Octubre 2020",
+          "total_amount": 100,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Wi-Fi",
+              "notes": "qty 1, unit price 100"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2021-09-01",
+          "date_label_raw": "Septiembre 2021",
+          "total_amount": 450,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Nuevo Apple Airport Extreme y reconfiguración de la red Wi-Fi",
+              "notes": "qty 1, unit price 450"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Apple Airport Extreme ",
+              "qty": 1,
+              "unit_cost": 35.7,
+              "total_cost": 35.7
+            },
+            {
+              "item": "Diesel (2 visitas)",
+              "qty": 1,
+              "unit_cost": 10,
+              "total_cost": 10
+            }
+          ]
+        },
+        {
+          "date": "2022-05-01",
+          "date_label_raw": "Mayo 2022",
+          "total_amount": 150,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Wi-Fi",
+              "notes": "qty 1, unit price 150"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2023-04-01",
+          "date_label_raw": "Abril 2023",
+          "total_amount": 550,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "install",
+              "equipment_type": "wifi",
+              "new_value": "Reyee Mesh wifi 6",
+              "notes": "qty 2, unit price 243.36283185840708"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Reyee Mesh wifi 6",
+              "qty": 2,
+              "unit_cost": 74.09,
+              "total_cost": 148.18
+            },
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2024-06-01",
+          "date_label_raw": "Junio 2024",
+          "total_amount": 150,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Wi-Fi",
+              "notes": "qty 1, unit price 150"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2025-06-01",
+          "date_label_raw": "Junio 2025",
+          "total_amount": 200,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Wi-Fi",
+              "notes": "qty 1, unit price 200"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        },
+        {
+          "date": "2026-07-01",
+          "date_label_raw": "Julio 2026",
+          "total_amount": 200,
+          "notes": "Migrated from Marvin_Montenegro.xlsx",
+          "visit_items": [
+            {
+              "action_type": "maintenance",
+              "equipment_type": null,
+              "new_value": "Mantenimiento red Wi-Fi",
+              "notes": "qty 1, unit price 200"
+            }
+          ],
+          "expenses": [
+            {
+              "item": "Diesel",
+              "qty": 1,
+              "unit_cost": 5,
+              "total_cost": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
